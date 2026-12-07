@@ -42,15 +42,24 @@ class Tree:
     return current
 
   def search(self, name):
-      return self._search(self.root, name)
-  def _search(self, current, name):
+    target, parent = self._search(self.root, name, last=None)
+    return target
+  def _search(self, current, name, last):
     if current is None:
       return False
     if name == current.data["name"]:
-      return current
+      return current, last
+    last = current
     if name < current.data["name"]:
-      return self._search(current.left, name)
-    return self._search(current.right, name)
+      return self._search(current.left, name, last)
+    return self._search(current.right, name, last)
+  def delete(self, name):
+    last = None
+    target, parent = self._search(self.root, name, last)
+    if target.data["name"] < parent.data["name"]:
+      parent.left = target.left
+    else:
+      parent.right = target.right
   def addRecord(self, name, node):
     patient = self.search(name)
     patient.addRecord(node)
@@ -62,11 +71,11 @@ def NewPatient(tree, name, data=None):
   else:
     patient.new(name)
   tree.insert(patient)
+
 def NewRecord(tree, name, data):
   record = Node(data)
   tree.addRecord(name, record)
 
-#Tests were run to confirm that patients and records are inserted and accessed correctly.
 T = Tree()
 NewPatient(T, "Bob")
 NewPatient(T, "Carol")
@@ -76,3 +85,5 @@ NewRecord(T, "Carol", {'name': 'Carol', 'date of birth': '2002-04-15', 'physicia
 
 print(T.search("Bob").left.data, '\n')
 print(T.search("Carol").displayAll())
+T.delete("Alice")
+print(T.search("Bob").left)
