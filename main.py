@@ -76,12 +76,13 @@ def NewRecord(tree, name, data):
   record = Node(data)
   tree.addRecord(name, record)
 
+
+#Tests were run to confirm that patients and records are inserted and accessed correctly.
 T = Tree()
 NewPatient(T, "Bob")
 NewPatient(T, "Carol")
 NewPatient(T, "Alice")
-NewRecord(T, "Carol", {'name': 'Carol', 'date of birth': '2002-04-15', 'physician': 'Smith-Lowe', 'date of visit': '2026-11-15', 
-                       'reason for visit': 'Ear Infection', "doctor's notes": '30 day course of antibiotics was prescribed'})
+NewRecord(T, "Carol", {'name': 'Carol', 'date of birth': '2002-04-15', 'physician': 'Smith-Lowe', 'date of visit': '2026-11-15', 'reason for visit': 'Ear Infection', "doctor's notes": '30 day course of antibiotics was prescribed'})
 
 print(T.search("Bob").left.data, '\n')
 print(T.search("Carol").displayAll())
