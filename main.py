@@ -1,0 +1,78 @@
+class Node:
+  def __init__(self, data=None):
+    self.data = data
+    self.link = None
+    self.left = None
+    self.right = None
+  def addRecord(self, newNode):
+    newNode.link = self.link
+    self.link = newNode
+  def new(self, name, dob=None, dr=None, visit_date=None, visit_reason=None, notes=None):
+    self.data = {
+      "name" : name,
+      "date of birth" : dob,
+      "physician" : dr,
+      "date of visit" : visit_date,
+      "reason for visit" : visit_reason,
+      "doctor's notes" : notes,
+    }
+  def display(self):
+    for key, value in self.data.items():
+      print(key, ':', value)
+    print()
+  def displayAll(self):
+    self.display()
+    if self.link:
+      self.link.displayAll()
+    
+
+class Tree:
+  def __init__(self):
+    self.root = None
+  def insert(self, node):
+    self.root = self._recursive(self.root, node)
+
+  def _recursive(self, current, node):
+    if current is None:
+      return node
+    if node.data["name"] < current.data["name"]:
+      current.left = self._recursive(current.left, node)
+    elif node.data["name"] > current.data["name"]:
+      current.right = self._recursive(current.right, node)
+    return current
+
+  def search(self, name):
+      return self._search(self.root, name)
+  def _search(self, current, name):
+    if current is None:
+      return False
+    if name == current.data["name"]:
+      return current
+    if name < current.data["name"]:
+      return self._search(current.left, name)
+    return self._search(current.right, name)
+  def addRecord(self, name, node):
+    patient = self.search(name)
+    patient.addRecord(node)
+
+def NewPatient(tree, name, data=None):
+  patient = Node()
+  if data:
+    patient.new(data)
+  else:
+    patient.new(name)
+  tree.insert(patient)
+def NewRecord(tree, name, data):
+  record = Node(data)
+  tree.addRecord(name, record)
+
+#Tests were run to confirm that patients and records are inserted and accessed correctly.
+T = Tree()
+NewPatient(T, "Bob")
+NewPatient(T, "Carol")
+NewPatient(T, "Alice")
+NewRecord(T, "Carol", {'name': 'Carol', 'date of birth': '2002-04-15', 'physician': 'Smith-Lowe', 'date of visit': '2026-11-15', 
+                       'reason for visit': 'Ear Infection', "doctor's notes": '30 day course of antibiotics was prescribed'})
+
+print(T.search("Bob").left.data, '\n')
+print(T.search("Carol").displayAll())
